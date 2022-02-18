@@ -4,6 +4,7 @@
  
 If this is your first time using Jekyll, please follow the [Jekyll docs](https://jekyllrb.com/docs/installation/) and make sure your local environment (including Ruby) is setup correctly.
 Ruby can be installed with Ruby Version Manager ([RVM](http://rvm.io/)).
+Use ruby version 2.7.5 because newer versions cause a LoadError.
 
 ### Installing Theme
 
