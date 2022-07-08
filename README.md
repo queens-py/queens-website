@@ -4,8 +4,12 @@
  
 If this is your first time using Jekyll, please follow the [Jekyll docs](https://jekyllrb.com/docs/installation/) and make sure your local environment (including Ruby) is setup correctly.
 Ruby can be installed with Ruby Version Manager: [instructions for ubuntu](https://github.com/rvm/ubuntu_rvm).
-Ask an admin to execute `sudo usermod -a -G rvm $USER` for you.
-Use ruby version 2.7.5 because newer versions cause a LoadError.
+Ask an admin to execute `sudo usermod -a -G rvm $USER` for you. In order for the group change to take effect you have logout/in from your PC. (Sketchy alternative: ssh to your own PC and continue the process.)
+
+Use ruby version 2.7.5 because newer versions cause a LoadError. A specific version can be installed using:
+```
+rvm install 2.7.5
+```
 
 ### Installing Theme
 
