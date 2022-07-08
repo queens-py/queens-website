@@ -9,8 +9,8 @@ dataDir: "_data"
 pagesDir: ""
 pageLayoutKey: null
 logicFields:
-  - service.weight
-  - team.weight
+  - resarchfield.weight
+  - contributors.weight
 models:
   config:
     type: config
@@ -61,10 +61,10 @@ models:
         name: layout
         default: "home"
         hidden: true
-  services:
+  researchfields:
     type: page
-    label: Services
-    file: services.md
+    label: Researchfields
+    file: researchfields.md
     singleInstance: true
     fields:
       - type: string
@@ -85,10 +85,10 @@ models:
       - type: boolean
         name: intro_image_hide_on_mobile
         label: Intro Image Hide On Mobile
-  teams:
+  contributors:
     type: page
-    label: Teams
-    file: team.md
+    label: Contributors
+    file: contributors.md
     singleInstance: true
     fields:
       - type: string
@@ -126,10 +126,10 @@ models:
             value: page
           - label: contact
             value: contact
-  service:
+  researchfield:
     type: page
     label: Service
-    folder: _services
+    folder: _researchfields
     match: "*"
     fields:
       - type: string
@@ -148,12 +148,12 @@ models:
       - type: enum
         name: layout
         options:
-          - label: service
-            value: service
-  team:
+          - label: researchfield
+            value: researchfield
+  contributor:
     type: page
-    label: Team
-    folder: _team
+    label: Contributors
+    folder: _contributors
     fields:
       - type: string
         name: title
@@ -170,7 +170,7 @@ models:
       - type: string
         name: jobtitle
       - type: string
-        name: linkedinurl
+        name: instituteurl
       - type: number
         name: weight
         label: Weight
@@ -179,7 +179,7 @@ models:
         name: layout
         label: Layout
         hidden: true
-        default: team
+        default: contributors
       - type: boolean
         name: promoted
         label: Promoted
@@ -256,9 +256,6 @@ models:
     label: Seo
     file: seo.yml
     fields:
-      - type: string
-        name: google_analytics_id
-        label: Google Analytics Id
       - type: string
         name: meta_twitter_site
         label: Meta Twitter Site

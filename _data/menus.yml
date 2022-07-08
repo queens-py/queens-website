@@ -1,9 +1,12 @@
 main:
-  - name: "Services"
-    url: "/services/"
+  - name: "Home"
+    url: "/"
+    weight: 1
+  - name: "Research Fields"
+    url: "/researchfields/"
     weight: 2
-  - name: "Team"
-    url: "/team/"
+  - name: "Contributors"
+    url: "/contributors/"
     weight: 3
   - name: "Publications"
     url: "/publications/"

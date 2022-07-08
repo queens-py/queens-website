@@ -1,6 +1,6 @@
 baseurl: '/'
 permalink: pretty
-title: 'Jekyll Serif'
+title: 'Queens'
 
 logo:
   mobile: "images/logo/logo-mobile.svg"
@@ -11,22 +11,22 @@ logo:
   desktop_width: "120px"
 
 collections:
-  services:
+  researchfields:
     output: true
-  team:
+  contributors:
     output: true
 
 defaults:
   - scope:
       path: ""
-      type: "services"
+      type: "researchfields"
     values:
-      layout: "service"
+      layout: "researchfield"
   - scope:
       path: ""
-      type: "team"
+      type: "contributors"
     values:
-      layout: "team"
+      layout: "contributor"
 
 sass:
   indentWidth: 4
