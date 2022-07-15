@@ -30,8 +30,5 @@ Wirthl, B., Brandstaeter, S., Nitzler, J., Schrefler, B. A., & Wall, W. A. (2022
 
 Nitzler, J., Biehler, J., Fehn, N., Koutsourelakis, P.-S., & Wall, W. A. (2020). A Generalized Probabilistic Learning Approach for Multi-Fidelity Uncertainty Propagation in Complex Physical Simulations. [arXiv:2001.02892 [Cs]](http://arxiv.org/abs/2001.02892)
 
-Biehler J., Mäck, M., Nitzler, J., Hanss, M., Koutsourelakis, P.-S. & Wall, W. A. (2019). Multifidelity approaches for uncertainty quantification. GAMM‐Mitteilungen 42.2 (2019): [e201900008](https://onlinelibrary.wiley.com/doi/abs/10.1002/gamm.201900008)
 
 Pivovarov, D., Willner, K., Steinmann, P., Brumme, S., Müller, M., Srisupattarawanit, T., Ostermeyer, G. P., Henning, C., Ricken, T., Kastian, S., Reese, S., Moser, D., Grasedyck, L., Biehler, J., Pfaller, M., Wall, W. A., Kohlsche, T., von Estorff, O., Gruhlke, R., Eigel, M., Ehre, M., Papaioannou, I., Straub, D. & Le S. (2019) Challenges of order reduction techniques for problems involving polymorphic uncertainty. GAMM‐Mitteilungen 42.2. [e201900011](https://onlinelibrary.wiley.com/doi/abs/10.1002/gamm.201900011)
-
-Striegel, C., Biehler, J., Wall, W. A. & Göran Kauermann (2022). A Multifidelity Function-on-Function Model applied to an Abdominal Aortic Aneurysm. Technometrics (2022): 1-12. [10.1080/00401706.2021.2024453](https://www.tandfonline.com/doi/abs/10.1080/00401706.2021.2024453)
