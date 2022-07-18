@@ -14,6 +14,10 @@ Willmann, H., & Wall, W. A. (2021). Inverse analysis of material parameters in c
 
 Willmann, H., Nitzler, J., Brandstaeter, S., & Wall, W. A. (2022). Bayesian calibration of coupled computational mechanics models under uncertainty based on interface deformation. [arXiv:22206.05169 [Cs]](http://arxiv.org/abs/2206.05169) 
 
+Nitzler, J., Meier C., Müller, K. W., Wall, W. A. & Hodge, N. E. (2021). A novel physics-based and data-supported microstructure model for part-scale simulation of laser powder bed fusion of Ti-6Al-4V. Advanced Modeling and Simulation in Engineering Sciences 9 (1), 1-39. [10.1186/s40323-021-00201-9](https://link.springer.com/article/10.1186/s40323-021-00201-9)
+
+Meier, C., Fuchs, S. L., Much, N., Nitzler, J., Penny, R. W., Praegla, P. M., Pröll, S. D., Sun, Yushen, Weissbach, R., Schreter, M., Hodge, N. E., Hart, A. J. & Wall, W. A. (2021). Physics-Based Modeling and Predictive Simulation of Powder Bed Fusion Additive Manufacturing Across Length Scales. GAMM-Mitteilungen, [e202100014](https://doi.org/10.1002/gamm.202100014)
+
 
 ## Sensitivity Analysis
 
@@ -27,4 +31,4 @@ Wirthl, B., Brandstaeter, S., Nitzler, J., Schrefler, B. A., & Wall, W. A. (2022
 Nitzler, J., Biehler, J., Fehn, N., Koutsourelakis, P.-S., & Wall, W. A. (2020). A Generalized Probabilistic Learning Approach for Multi-Fidelity Uncertainty Propagation in Complex Physical Simulations. [arXiv:2001.02892 [Cs]](http://arxiv.org/abs/2001.02892)
 
 
-
+Pivovarov, D., Willner, K., Steinmann, P., Brumme, S., Müller, M., Srisupattarawanit, T., Ostermeyer, G. P., Henning, C., Ricken, T., Kastian, S., Reese, S., Moser, D., Grasedyck, L., Biehler, J., Pfaller, M., Wall, W. A., Kohlsche, T., von Estorff, O., Gruhlke, R., Eigel, M., Ehre, M., Papaioannou, I., Straub, D. & Le S. (2019) Challenges of order reduction techniques for problems involving polymorphic uncertainty. GAMM‐Mitteilungen 42.2. [e201900011](https://onlinelibrary.wiley.com/doi/abs/10.1002/gamm.201900011)
