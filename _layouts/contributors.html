@@ -22,7 +22,7 @@ bodyClass: "page-contributors"
 
 <div class="container pt-6 pb-6">
     <div class="row">
-        {% assign promoted_contributors = site.contributors | sort: "weight" %}
+        {% assign promoted_contributors = site.contributors | where: "current", true | sort: "weight" %}
         {% for contributor in promoted_contributors %}
         <div class="col-12 col-md-6 mb-2">
             <div class="contributors contributors-summary contributors-summary-large">
@@ -33,13 +33,32 @@ bodyClass: "page-contributors"
                 </div>
                 {% endif %}
                 <div class="contributor-meta">
-                    <h2 class="contributor-name"><a href="{{ contributor.url | relative_url }}">{{ contributor.title }}</a></h2>
+                    <h2 class="contributor-name"><a>{{ contributor.title}}</a></h2>
                     <p class="contributor-description">{{ contributor.jobtitle }}</p>
                     {% if contributor.instituteurl %}
                     <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>
                     {% endif %}
                 </div>
-                <div class="contributor-content">{{ contributor.content | truncate: 60 }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <p> </p>
+    <div class="row justify-content-start">
+        <div class="col-12 col-md-8">
+            <div class="service service-single">
+                <h2 class="title">Former contributors</h2>
+            </div>
+        </div>
+    </div>
+    <div class="row pt-6 pb-6">
+        {% assign contributors = site.contributors | where: "current", empty | sort: "weight" %}
+        {% for contributor in contributors %}
+        <div class="col-12 col-md-4 mb-3">
+            <div class="contributors contributors-summary">
+                <div class="contributor-meta">
+                    <h2 class="contributor-name"><a>{{ contributor.title}}</a></h2>
+                </div>
             </div>
         </div>
         {% endfor %}
