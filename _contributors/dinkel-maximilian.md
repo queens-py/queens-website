@@ -7,12 +7,5 @@ jobtitle: "PhD student"
 instituteurl: "https://www.epc.ed.tum.de/lnm/staff/maximilian-dinkel/"
 weight: 2
 layout: contributor
+current: true
 ---
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Bibendum arcu vitae elementum curabitur vitae nunc sed. Tortor at risus viverra adipiscing at in.
-
-### Research interests
-
-- Gaussian Processes
-- Bayesian Methods
-- Physics Informed Machine Learning

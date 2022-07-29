@@ -22,3 +22,9 @@ footer:
   - name: "Contact"
     url: "/contact/"
     weight: 2
+  - name: "Privacy"
+    url: "https://www.epc.ed.tum.de/lnm/datenschutz/"
+    weight: 3
+  - name: "Imprint"
+    url: "https://www.epc.ed.tum.de/lnm/impressum/"
+    weight: 4
