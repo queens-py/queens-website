@@ -23,8 +23,8 @@ pages:
   - pip install anybadge
   - anybadge --label=Queens --value=“website” --file=website-badge.svg --color='#53B9FE'
   - deactivate
-  - mv website-badge.svg public
   - mv website public
+  - mv website-badge.svg public
   tags:
   - queens-website
   artifacts:
