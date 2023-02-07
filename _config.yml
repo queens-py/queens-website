@@ -1,5 +1,6 @@
-baseurl: '/'
-permalink: pretty
+baseurl: "/website" 
+permalink: /:categories/:year/:month/:day/:title
+url: "https://queens_community.pages.gitlab.lrz.de" # the base hostname & protocol for your site
 title: 'Queens'
 
 logo:
@@ -36,6 +37,8 @@ sass:
 plugins:
   - jekyll-environment-variables
 
+# Build settings
+markdown: kramdown
 exclude:
   - Gemfile
   - Gemfile.lock
