@@ -18,6 +18,11 @@ test:
 pages:
   stage: deploy
   script:
+  - curl -sSL https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+  - python3 get-pip.py 
+  - pip install anybadge
+  - anybadge --label=Queens --value=“website” --file=website-badge.svg --color='#53B9FE'
+  - mv website-badge.svg public
   - mv website public
   tags:
   - queens-website
