@@ -1,4 +1,4 @@
-image: ruby:2.5
+image: ruby:2.7.5
 
 variables:
   JEKYLL_ENV: production
@@ -19,6 +19,8 @@ pages:
   stage: deploy
   script:
   - mv website public
+  tags:
+  - queens-website
   artifacts:
     paths:
     - public
