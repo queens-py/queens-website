@@ -14,3 +14,14 @@ test:
   artifacts:
     paths:
     - website/
+
+pages:
+  stage: deploy
+  script:
+  - mv website public
+  artifacts:
+    paths:
+    - public
+  needs:
+  - job: test
+    artifacts: true
