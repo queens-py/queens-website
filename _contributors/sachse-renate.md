@@ -7,5 +7,6 @@ jobtitle: "Postdoctoral Researcher"
 instituteurl: "https://www.epc.ed.tum.de/lnm/staff/renate-sachse/"
 weight: 1
 layout: contributor
-current: true
+collaborator: true
+current: false
 ---
