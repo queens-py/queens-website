@@ -5,7 +5,7 @@ draft: false
 image: "images/contributors/Wirthl_Barbara_square.jpg"
 jobtitle: "PhD student"
 instituteurl: "https://www.epc.ed.tum.de/lnm/staff/barbara-wirthl/"
-weight: 2
+weight: 5
 layout: contributor
 current: true
 ---

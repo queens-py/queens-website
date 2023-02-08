@@ -1,5 +1,5 @@
 ---
-title: Queens
+title: QUEENS
 layout: home
 description: A general purpose framework for Uncertainty Quantification, Physics-Informed Machine Learning, Bayesian Optimization, Inverse Problems and Simulation Analytics on distributed computer systems.
 intro_image: "images/illustrations/queens_logo.png"

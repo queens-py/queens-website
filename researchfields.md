@@ -1,10 +1,10 @@
 ---
-title: Research Fields
+title: Capabilities
 layout: researchfields
-description: Research fields
+description: Capabilities
 intro_image: "images/illustrations/reading.svg"
 intro_image_absolute: true
 intro_image_hide_on_mobile: true
 ---
 
-# Research fields
+# Capabilities
