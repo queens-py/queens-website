@@ -21,7 +21,7 @@ pages:
   - python3 -m venv anybadge-venv
   - source ./anybadge-venv/bin/activate
   - pip install anybadge
-  - anybadge --label=Queens --value=“website” --file=website-badge.svg --color='#53B9FE'
+  - anybadge --style=gitlab-scoped --label=Queens --value=website --file=website-badge.svg --color='#53B9FE'
   - deactivate
   - mv website public
   - mv website-badge.svg public
