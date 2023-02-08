@@ -2,8 +2,8 @@ main:
   - name: "Home"
     url: "/"
     weight: 1
-  - name: "Research Fields"
-    url: "/researchfields/"
+  - name: "Capabilities"
+    url: "/capabilities/"
     weight: 2
   - name: "Contributors"
     url: "/contributors/"

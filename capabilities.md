@@ -1,6 +1,6 @@
 ---
 title: Capabilities
-layout: researchfields
+layout: capabilities
 description: Capabilities
 intro_image: "images/illustrations/reading.svg"
 intro_image_absolute: true

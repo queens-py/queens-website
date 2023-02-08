@@ -61,10 +61,10 @@ models:
         name: layout
         default: "home"
         hidden: true
-  researchfields:
+  capabilities:
     type: page
-    label: Researchfields
-    file: researchfields.md
+    label: capabilities
+    file: capabilities.md
     singleInstance: true
     fields:
       - type: string
@@ -126,10 +126,10 @@ models:
             value: page
           - label: contact
             value: contact
-  researchfield:
+  capability:
     type: page
     label: Service
-    folder: _researchfields
+    folder: _capabilities
     match: "*"
     fields:
       - type: string
@@ -148,8 +148,8 @@ models:
       - type: enum
         name: layout
         options:
-          - label: researchfield
-            value: researchfield
+          - label: capability
+            value: capability
   contributor:
     type: page
     label: Contributors
