@@ -128,7 +128,7 @@ models:
             value: contact
   capability:
     type: page
-    label: Service
+    label: capability
     folder: _capabilities
     match: "*"
     fields:
