@@ -12,7 +12,7 @@ logo:
   desktop_width: "120px"
 
 collections:
-  researchfields:
+  capabilities:
     output: true
   contributors:
     output: true
@@ -20,9 +20,9 @@ collections:
 defaults:
   - scope:
       path: ""
-      type: "researchfields"
+      type: "capabilities"
     values:
-      layout: "researchfield"
+      layout: "capability"
   - scope:
       path: ""
       type: "contributors"

@@ -9,7 +9,7 @@ bodyClass: "page-home"
             <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
                 {{ content }}
                 {% if page.show_call_box %}
-                {% include call.html show_button=true %}
+                {% include mission.html show_button=true %}
                 {% endif %}
             </div>
             {% if page.intro_image %}
@@ -26,14 +26,14 @@ bodyClass: "page-home"
 <div class="strip">
     <div class="container pt-6 pb-6 pb-md-10">
         <div class="row justify-content-start">
-            {% for researchfield in site.researchfields %}
+            {% for capability in site.capabilities %}
             <div class="col-12 col-md-4 mb-1">
-                <div class="researchfield researchfield-summary">
-                    <div class="researchfield-content">
-                        <h2 class="researchfield-title">
-                            <a href="{{ researchfield.url | relative_url }}">{{ researchfield.title }}</a>
+                <div class="capability capability-summary">
+                    <div class="capability-content">
+                        <h2 class="capability-title">
+                            <a href="{{ capability.url | relative_url }}">{{ capability.title }}</a>
                         </h2>
-                        <p>{{ researchfield.content | markdownify | strip_html | truncate: 100 }}</p>
+                        <p>{{ capability.content | markdownify | strip_html | truncate: 100 }}</p>
                     </div>
                 </div>
             </div>
@@ -41,7 +41,7 @@ bodyClass: "page-home"
         </div>
         <div class="row justify-content-center">
             <div class="col-auto">
-                <a class="button button-primary" href="{{ "researchfields" | relative_url }}">View All Capabilities</a>
+                <a class="button button-primary" href="{{ "capabilities" | relative_url }}">View All Capabilities</a>
             </div>
         </div>
     </div>
