@@ -7,4 +7,4 @@ bodyClass: page-about
 
 Journal publications in which QUEENS has been used
 
-{% bibliography --file publications %}
+{% bibliography --file references %}
