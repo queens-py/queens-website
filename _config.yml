@@ -37,6 +37,18 @@ sass:
 plugins:
   - jekyll-environment-variables
 
+scholar:
+  style: apa
+  locale: en
+  sort_by: year
+  order: ascending
+  group_by: type
+  group_order: ascending
+  type_order: [article,thesis]
+  type_names: { thesis: PhD Theses}
+  source: ./_bibliography
+
+
 # Build settings
 markdown: kramdown
 exclude:
