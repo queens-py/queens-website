@@ -24,13 +24,13 @@ bodyClass: "page-contributors"
     <div class="row justify-content-start">
         <div class="col-12 col-md-8">
             <div class="service service-single">
-                <h2 class="title">Core team</h2>
+                <h2 class="title">Maintainer</h2>
             </div>
         </div>
     </div>
     <div class="row">
-        {% assign promoted_contributors = site.contributors | where: "current", true | sort: "weight" %}
-        {% for contributor in promoted_contributors %}
+        {% assign maintainers = site.contributors | where: "maintainer", true | sort: "surname" %}
+        {% for contributor in maintainers %}
         <div class="col-12 col-md-6 mb-2">
             <div class="contributors contributors-summary contributors-summary-large">
                 {% if contributor.image %}
@@ -40,7 +40,7 @@ bodyClass: "page-contributors"
                 </div>
                 {% endif %}
                 <div class="contributor-meta">
-                    <h2 class="contributor-name"><a>{{ contributor.title}}</a></h2>
+                    <h2 class="contributor-name"><a>{{ contributor.firstname}} {{ contributor.surname}}</a></h2>
                     <p class="contributor-description">{{ contributor.jobtitle }}</p>
                     {% if contributor.instituteurl %}
                     <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>
@@ -51,53 +51,28 @@ bodyClass: "page-contributors"
         {% endfor %}
     </div>
     <p> </p>
+    <br> <br>
     <div class="row justify-content-start">
         <div class="col-12 col-md-8">
             <div class="service service-single">
-                <h2 class="title">Collaborators</h2>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        {% assign promoted_contributors = site.contributors | where: "collaborator", true | sort: "weight" %}
-        {% for contributor in promoted_contributors %}
-        <div class="col-12 col-md-6 mb-2">
-            <div class="contributors contributors-summary contributors-summary-large">
-                {% if contributor.image %}
-                <div class="contributor-image">
-                    <img width="90" height="90" alt="{{ contributor.title }}" class="img-fluid mb-2"
-                        src="{{ contributor.image | relative_url }}" />
-                </div>
-                {% endif %}
-                <div class="contributor-meta">
-                    <h2 class="contributor-name"><a>{{ contributor.title}}</a></h2>
-                    <p class="contributor-description">{{ contributor.jobtitle }}</p>
-                    {% if contributor.instituteurl %}
-                    <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-    <p> </p>
-    <div class="row justify-content-start">
-        <div class="col-12 col-md-8">
-            <div class="service service-single">
-                <h2 class="title">Contributors</h2>
+                <h2 class="title">Collaborators and contributors</h2>
             </div>
         </div>
     </div>
     <div class="row pt-6 pb-6">
-        {% assign contributors = site.contributors | where: "current", empty | sort: "weight" %}
+        {% assign contributors = site.contributors | where: "current", false | sort: "surname" %}
         {% for contributor in contributors %}
         <div class="col-12 col-md-4 mb-3">
             <div class="contributors contributors-summary">
                 <div class="contributor-meta">
-                    <h2 class="contributor-name"><a>{{ contributor.title}}</a></h2>
+                    <h2 class="contributor-name"><a>{{ contributor.firstname}} {{contributor.surname}}</a></h2>
+                    {% if contributor.instituteurl %}
+                        <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>                    
+                    {% endif %}
                 </div>
             </div>
         </div>
         {% endfor %}
     </div>
+
 </div>
