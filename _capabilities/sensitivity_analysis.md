@@ -39,6 +39,4 @@ Reprinted from {% cite Wirthl2023 %}, licensed under [CC BY 4.0](https://creativ
 - Sobol method based on a Gaussian process used as a metamodel
 
 
-### References
-
 {% bibliography --cited %}
