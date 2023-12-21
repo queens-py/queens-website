@@ -10,7 +10,7 @@ pagesDir: ""
 pageLayoutKey: null
 logicFields:
   - resarchfield.weight
-  - contributors.weight
+  - community.weight
 models:
   config:
     type: config
@@ -85,10 +85,10 @@ models:
       - type: boolean
         name: intro_image_hide_on_mobile
         label: Intro Image Hide On Mobile
-  contributors:
+  community:
     type: page
-    label: Contributors
-    file: contributors.md
+    label: Community
+    file: community.md
     singleInstance: true
     fields:
       - type: string
@@ -152,8 +152,8 @@ models:
             value: capability
   contributor:
     type: page
-    label: Contributors
-    folder: _contributors
+    label: Community
+    folder: _community
     fields:
       - type: string
         name: title
@@ -179,7 +179,7 @@ models:
         name: layout
         label: Layout
         hidden: true
-        default: contributors
+        default: community
       - type: boolean
         name: promoted
         label: Promoted

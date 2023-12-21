@@ -1,7 +1,7 @@
 ---
 firstname: "Jonas"
 surname: "Nitzler"
-image: "images/contributors/Jonas_Nitzler_square.jpg"
+image: "images/community/Jonas_Nitzler_square.jpg"
 jobtitle: "PhD student"
 instituteurl: "https://www.epc.ed.tum.de/lnm/staff/jonas-nitzler/"
 layout: contributor
