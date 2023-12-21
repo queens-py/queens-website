@@ -12,12 +12,9 @@ Uncertainty quantification (UQ) is a method to quantify the uncertainty in the o
 
 ### Bayesian Multi-Fidelity Monte Carlo (BMFMC)
 
-Two of the most significant challenges in uncertainty quantification pertain to the high computational cost for simulating complex physical models and the high dimension of the random inputs. In applications of practical interest, both of these problems are encountered, and standard methods either fail or are not feasible. To overcome the current limitations, Bayesian multi-fidelity Monte Carlo (BMFMC) exploits lower-fidelity model versions in a small data regime. The goal is an efficient and accurate estimation of the complete probabilistic response for high-fidelity models. BMFMC circumvents the curse of dimensionality by learning the relationship between the outputs of a reference high-fidelity model and potentially several lower-fidelity models. Despite the inaccurate and noisy information that some low-fidelity models provide, we demonstrated using QUEENS {% cite Nitzler2022 %} that accurate and certifiable estimates for the quantities of interest can be obtained for uncertainty quantification problems in high stochastic dimensions, with significantly fewer high-fidelity model runs than state-of-the-art methods for uncertainty quantification.
+Two of the most significant challenges in uncertainty quantification pertain to the high computational cost for simulating complex physical models and the high dimension of the random inputs. In applications of practical interest, both of these problems are encountered, and standard methods either fail or are not feasible. To overcome the current limitations, Bayesian multi-fidelity Monte Carlo (BMFMC) exploits lower-fidelity model versions in a small data regime. The goal is an efficient and accurate estimation of the complete probabilistic response for high-fidelity models. BMFMC circumvents the curse of dimensionality by learning the relationship between the outputs of a reference high-fidelity model and potentially several lower-fidelity models. Despite the inaccurate and noisy information that some low-fidelity models provide, we demonstrated using QUEENS that accurate and certifiable estimates for the quantities of interest can be obtained for uncertainty quantification problems in high stochastic dimensions, with significantly fewer high-fidelity model runs than state-of-the-art methods for uncertainty quantification.
 
 ### Features in QUEENS
 - Monte Carlo (MC)
 - Bayesian Multi-Fidelity Monte Carlo (BMFMC)
 - Several surrogate-based sampling approaches, such as Gaussian Processes, Polynomial Chaos Expansions (PCE) or (Bayesian) Neural Networks
-
-
-{% bibliography --cited %}

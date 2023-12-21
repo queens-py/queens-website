@@ -28,7 +28,6 @@ The Sobol method requires a large number of model evaluations, which is prohibit
 Employing Gaussian processes as metamodels for the underlying full model allows to solve this problem.
 However, metamodelling ...
 Metamodelling introduces further uncertainty, which QUEENS also quantifies in this case.
-Further information can be found in {% cite Wirthl2023 %}.
 
 ![Sobol analysis with Gaussian process](../images/capabilities/Idea_SA.png)
 Reprinted from {% cite Wirthl2023 %}, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){:target="_blank"}.
@@ -37,6 +36,3 @@ Reprinted from {% cite Wirthl2023 %}, licensed under [CC BY 4.0](https://creativ
 - Elementary effects (Morris method)
 - Sobol method
 - Sobol method based on a Gaussian process used as a metamodel
-
-
-{% bibliography --cited %}
