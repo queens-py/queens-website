@@ -14,7 +14,7 @@ logo:
 collections:
   capabilities:
     output: true
-  contributors:
+  community:
     output: true
 
 defaults:
@@ -25,7 +25,7 @@ defaults:
       layout: "capability"
   - scope:
       path: ""
-      type: "contributors"
+      type: "community"
     values:
       layout: "contributor"
 
@@ -40,8 +40,8 @@ plugins:
 scholar:
   style: apa
   locale: en
-  sort_by: year
-  order: ascending
+  sort_by: year,month
+  order: descending,descending
   group_by: type
   group_order: ascending
   type_order: [article,thesis]

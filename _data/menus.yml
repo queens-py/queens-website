@@ -5,8 +5,8 @@ main:
   - name: "Capabilities"
     url: "/capabilities/"
     weight: 2
-  - name: "Contributors"
-    url: "/contributors/"
+  - name: "Community"
+    url: "/community/"
     weight: 3
   - name: "Publications"
     url: "/publications/"

@@ -1,6 +1,6 @@
 ---
 layout: default
-bodyClass: "page-contributors"
+bodyClass: "page-community"
 ---
 
 <div class="intro">
@@ -12,7 +12,7 @@ bodyClass: "page-contributors"
             {% if page.intro_image %}
             <div class="col-12 col-md-5 col-lg-6 order-1 order-md-2 position-relative">
                 <img alt={{ page.title }}
-                    class="intro-image{% if page.intro_image_absolute %} intro-image-contributors{% endif %}{% if page.intro_image_hide_on_mobile %} intro-image-hide-mobile{% endif %}"
+                    class="intro-image{% if page.intro_image_absolute %} intro-image-community{% endif %}{% if page.intro_image_hide_on_mobile %} intro-image-hide-mobile{% endif %}"
                     src="{{ page.intro_image | relative_url }}" />
             </div>
             {% endif %}
@@ -24,15 +24,15 @@ bodyClass: "page-contributors"
     <div class="row justify-content-start">
         <div class="col-12 col-md-8">
             <div class="service service-single">
-                <h2 class="title">Maintainer</h2>
+                <h2 class="title">Maintainers</h2>
             </div>
         </div>
     </div>
     <div class="row">
-        {% assign maintainers = site.contributors | where: "maintainer", true | sort: "surname" %}
+        {% assign maintainers = site.community | where: "maintainer", true | sort: "surname" %}
         {% for contributor in maintainers %}
         <div class="col-12 col-md-6 mb-2">
-            <div class="contributors contributors-summary contributors-summary-large">
+            <div class="community community-summary community-summary-large">
                 {% if contributor.image %}
                 <div class="contributor-image">
                     <img width="90" height="90" alt="{{ contributor.title }}" class="img-fluid mb-2"
@@ -55,24 +55,57 @@ bodyClass: "page-contributors"
     <div class="row justify-content-start">
         <div class="col-12 col-md-8">
             <div class="service service-single">
-                <h2 class="title">Collaborators and contributors</h2>
+                <h2 class="title">Contributors</h2>
             </div>
         </div>
     </div>
     <div class="row pt-6 pb-6">
-        {% assign contributors = site.contributors | where: "current", false | sort: "surname" %}
-        {% for contributor in contributors %}
+        {% assign community = site.community | where: "current", false | sort: "surname" %}
+        {% for contributor in community %}
         <div class="col-12 col-md-4 mb-3">
-            <div class="contributors contributors-summary">
+            <div class="community community-summary">
                 <div class="contributor-meta">
                     <h2 class="contributor-name"><a>{{ contributor.firstname}} {{contributor.surname}}</a></h2>
                     {% if contributor.instituteurl %}
-                        <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>                    
+                    <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>
                     {% endif %}
                 </div>
             </div>
         </div>
         {% endfor %}
     </div>
+    <p> </p>
+    <br> <br>
+    <div class="row justify-content-start">
+        <div class="col-12 col-md-8">
+            <div class="service service-single">
+                <h2 class="title">Collaborators</h2>
+            </div>
+        </div>
+    </div>
+    <div class="row pt-2 pb-2">
+        <div class="col-12 col-md-8 mb-3">
+            <style type="text/css">
+                ul {
+                    margin-left: 1em;
+                }
 
+                li {
+                    margin-left: 1em;
+                    font-size: 16px;
+                }
+            </style>
+            <ul>
+                <li> Max Firmbach</li>
+                <li> Carolin Geitner </li>
+                <li> Silvia Hervas-Raluy </li>
+                <li> Matthias Mayr</li>
+                <li> Patrick Praegla</li>
+                <li> Renate Sachse </li>
+                <li> Christoph Schmidt </li>
+                <li> Stephan Sinzig </li>
+                <li> Christopher Steimer</li>
+            </ul>
+        </div>
+    </div>
 </div>
