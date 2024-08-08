@@ -32,3 +32,5 @@ To build the theme.
 ```
 bundle exec jekyll build
 ```
+
+The current theme is based on the [Jekyell Serif](https://github.com/zerostaticthemes/jekyll-serif-theme)
