@@ -1,7 +1,5 @@
-baseurl: "/website" 
 permalink: /:categories/:year/:month/:day/:title
-url: "https://queens_community.pages.gitlab.lrz.de" # the base hostname & protocol for your site
-title: 'Queens'
+title: "Queens"
 
 logo:
   mobile: "images/logo/logo-mobile.svg"
@@ -44,10 +42,9 @@ scholar:
   order: descending,descending
   group_by: type
   group_order: ascending
-  type_order: [article,thesis]
-  type_names: { thesis: PhD Theses}
+  type_order: [article, thesis]
+  type_names: { thesis: PhD Theses }
   source: ./_bibliography
-
 
 # Build settings
 markdown: kramdown
