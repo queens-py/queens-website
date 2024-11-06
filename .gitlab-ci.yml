@@ -21,7 +21,7 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "web"'
 
 .build:
-  image: ruby:2.7.0
+  image: ruby:2.7.5
   stage: build
   script:
     - bundle config set --local path 'vendor/bundle'
