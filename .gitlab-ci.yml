@@ -1,5 +1,9 @@
 variables:
   JEKYLL_ENV: production
+  WEBSITE_URL: https://www.queens-py.org
+  PREVIEW_DIRECTORY: _preview
+  LRZ_SERVER_USER: di38xim
+  HTDOCS_PATH: /nfs/web_tum/www/m/di38xim/webserver/htdocs
 
 # in order to run at all any pipeline has to fulfill one of the  following conditions
 workflow:
@@ -22,22 +26,53 @@ workflow:
   script:
     - bundle config set --local path 'vendor/bundle'
     - bundle install
-    - bundle exec jekyll build -d website
+    - "echo \"baseurl: $WEBSITE_ROOT_PATH\nurl: $WEBSITE_URL\" > config.yml"
+    - bundle exec jekyll build -d website --config _config.yml,config.yml
+    - cp .htaccess website/
   artifacts:
     paths:
       - website/
   tags:
     - docker
 
-test: # run the build to check for errors
+preview: # create a preview build
   extends: .build
+  variables:
+    WEBSITE_ROOT_PATH: /$PREVIEW_DIRECTORY/$CI_MERGE_REQUEST_IID
   rules:
     - if: $CI_MERGE_REQUEST_IID
 
 production:
   extends: .build
+  variables:
+    WEBSITE_ROOT_PATH: ""
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+publish_preview:
+  stage: deploy
+  needs:
+    - job: preview
+      artifacts: true
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+  script:
+    - ssh $LRZ_SERVER_USER@webdev02-mwn.lrz.de mkdir -p $HTDOCS_PATH/$PREVIEW_DIRECTORY/$CI_MERGE_REQUEST_IID
+    - rsync -rpt -e ssh --delete website/ $LRZ_SERVER_USER@webdev02-mwn.lrz.de:$HTDOCS_PATH/$PREVIEW_DIRECTORY/$CI_MERGE_REQUEST_IID
+  tags:
+    - queens-website
+
+publish_production:
+  stage: deploy
+  needs:
+    - job: production
+      artifacts: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - rsync -rpt -e ssh --delete --exclude $PREVIEW_DIRECTORY website/ $LRZ_SERVER_USER@webdev02-mwn.lrz.de:$HTDOCS_PATH
+  tags:
+    - queens-website
 
 pages:
   stage: deploy
@@ -47,7 +82,9 @@ pages:
     - pip install anybadge
     - anybadge --style=gitlab-scoped --label=Queens --value=website --file=website-badge.svg --color='#53B9FE'
     - deactivate
-    - mv website public
+    - rm -rf public
+    - mkdir public
+    - mv move_to_new_domain.html public/
     - mv website-badge.svg public
   tags:
     - queens-website

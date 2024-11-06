@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteCond %{ENV:HTTPS} !On [nocase,or]
+RewriteCond "%{HTTP_HOST}" !=www.queens-py.org [nocase]
+RewriteRule ^(.*)$ https://www.queens-py.org/$1 [redirect=permanent,last]
