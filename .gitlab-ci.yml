@@ -84,7 +84,7 @@ pages:
     - deactivate
     - rm -rf public
     - mkdir public
-    - mv move_to_new_domain.html public/
+    - mv move_to_new_domain.html public/index.html
     - mv website-badge.svg public
   tags:
     - queens-website
