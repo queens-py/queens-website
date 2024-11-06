@@ -82,7 +82,9 @@ pages:
     - pip install anybadge
     - anybadge --style=gitlab-scoped --label=Queens --value=website --file=website-badge.svg --color='#53B9FE'
     - deactivate
-    - mv website public
+    - rm -rf public
+    - mkdir public
+    - mv move_to_new_domain.html public/
     - mv website-badge.svg public
   tags:
     - queens-website
