@@ -1,5 +1,3 @@
-image: ruby:2.7.5
-
 variables:
   JEKYLL_ENV: production
 
@@ -18,36 +16,46 @@ workflow:
     # if manually triVggered with the web interface's "run pipeline"
     - if: '$CI_PIPELINE_SOURCE == "web"'
 
-test:
-  stage: test
+.build:
+  image: ruby:2.7.5
+  stage: build
   script:
-  - bundle config set --local path 'vendor/bundle'
-  - bundle install
-  - bundle exec jekyll build -d website
-  tags:
-    - queens-website
+    - bundle config set --local path 'vendor/bundle'
+    - bundle install
+    - bundle exec jekyll build -d website
   artifacts:
     paths:
-    - website/
+      - website/
+  tags:
+    - docker
+
+test: # run the build to check for errors
+  extends: .build
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+
+production:
+  extends: .build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 pages:
   stage: deploy
   script:
-  - python3 -m venv anybadge-venv
-  - source ./anybadge-venv/bin/activate
-  - pip install anybadge
-  - anybadge --style=gitlab-scoped --label=Queens --value=website --file=website-badge.svg --color='#53B9FE'
-  - deactivate
-  - mv website public
-  - mv website-badge.svg public
+    - python3 -m venv anybadge-venv
+    - source ./anybadge-venv/bin/activate
+    - pip install anybadge
+    - anybadge --style=gitlab-scoped --label=Queens --value=website --file=website-badge.svg --color='#53B9FE'
+    - deactivate
+    - mv website public
+    - mv website-badge.svg public
   tags:
-  - queens-website
+    - queens-website
   artifacts:
     paths:
-    - public
+      - public
   needs:
-  - job: test
-    artifacts: true
+    - job: production
+      artifacts: true
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-
