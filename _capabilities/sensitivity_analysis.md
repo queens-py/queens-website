@@ -3,6 +3,7 @@ title: "Sensitivity Analysis"
 date: 2018-11-28T15:14:39+10:00
 featured: true
 weight: 2
+permalink: "/capabilities/sensitivity_analysis/"
 ---
 
 Apportion the uncertainty in the output to different sources of uncertainty in the input.

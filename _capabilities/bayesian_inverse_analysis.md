@@ -3,6 +3,7 @@ title: "Bayesian Inverse Analysis"
 date: 2018-11-18T12:33:46+10:00
 featured: true
 weight: 2
+permalink: "/capabilities/bayesian_inverse_analysis/"
 ---
 Estimate unknown model inputs or parameters by incorporating prior information and updating it with observed data or a design goal through Bayes' theorem.
 
