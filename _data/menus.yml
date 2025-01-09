@@ -14,6 +14,11 @@ main:
   - name: "Contact"
     url: "/contact/"
     weight: 5
+  - name: # queens-py/queens
+    url: https://github.com/queens-py/queens
+    weight: 100
+    image: images/social/github-mark.svg
+    image_mobile: images/social/github.svg
 
 footer:
   - name: "Home"
