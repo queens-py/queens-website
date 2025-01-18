@@ -2,11 +2,11 @@ permalink: /:categories/:year/:month/:day/:title
 title: "Queens"
 
 logo:
-  mobile: "images/logo/logo-mobile.svg"
+  mobile: "https://raw.githubusercontent.com/queens-py/queens-design/refs/heads/main/logo/queens_logo_day.svg"
   mobile_height: "32px"
   mobile_width: "32px"
-  desktop: "images/logo/logo.svg"
-  desktop_height: "32px"
+  desktop: "https://raw.githubusercontent.com/queens-py/queens-design/refs/heads/main/logo/queens_logo_day.svg"
+  desktop_height: "60px"
   desktop_width: "120px"
 
 collections:
@@ -34,6 +34,8 @@ sass:
 
 plugins:
   - jekyll-environment-variables
+  - jekyll-commonmark-ghpages
+  - jemoji
 
 scholar:
   style: apa
@@ -47,7 +49,7 @@ scholar:
   source: ./_bibliography
 
 # Build settings
-markdown: kramdown
+markdown: CommonMarkGhPages
 exclude:
   - Gemfile
   - Gemfile.lock
