@@ -24,7 +24,7 @@ bodyClass: "page-community"
     <div class="row justify-content-start">
         <div class="col-12 col-md-8">
             <div class="service service-single">
-                <h2 class="title">Maintainers</h2>
+                <h2 class="service-title">Maintainers</h2>
             </div>
         </div>
     </div>
@@ -55,31 +55,7 @@ bodyClass: "page-community"
     <div class="row justify-content-start">
         <div class="col-12 col-md-8">
             <div class="service service-single">
-                <h2 class="title">Contributors</h2>
-            </div>
-        </div>
-    </div>
-    <div class="row pt-6 pb-6">
-        {% assign community = site.community | where: "current", false | sort: "surname" %}
-        {% for contributor in community %}
-        <div class="col-12 col-md-4 mb-3">
-            <div class="community community-summary">
-                <div class="contributor-meta">
-                    <h2 class="contributor-name"><a>{{ contributor.firstname}} {{contributor.surname}}</a></h2>
-                    {% if contributor.instituteurl %}
-                    <a target="_blank" href="{{ contributor.instituteurl }}" rel="noreferrer">Institute Webpage</a>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-    <p> </p>
-    <br> <br>
-    <div class="row justify-content-start">
-        <div class="col-12 col-md-8">
-            <div class="service service-single">
-                <h2 class="title">Collaborators</h2>
+                <h2 class="service-title">Former Maintainers</h2>
             </div>
         </div>
     </div>
@@ -96,16 +72,26 @@ bodyClass: "page-community"
                 }
             </style>
             <ul>
-                <li> Max Firmbach</li>
-                <li> Carolin Geitner </li>
-                <li> Silvia Hervas-Raluy </li>
-                <li> Matthias Mayr</li>
-                <li> Patrick Praegla</li>
-                <li> Renate Sachse </li>
-                <li> Christoph Schmidt </li>
-                <li> Stephan Sinzig </li>
-                <li> Christopher Steimer</li>
+                <li> Harald Willmann </li>
+                <li> Jonas Biehler </li>
             </ul>
+        </div>
+    </div>
+    <p> </p>
+    <br> <br>
+    <div class="row justify-content-start">
+        <div class="col-12 col-md-8">
+            <div class="service service-single">
+                <h2 class="service-title">Contributors</h2>
+            </div>
+        </div>
+    </div>
+        <div class="row justify-content-start">
+        <div class="col-12 col-md-8">
+            <div class="service service-single">
+                An updated list of all contributors to QUEENS can be found on
+                <a href="https://github.com/queens-py/queens/graphs/contributors"> GitHub</a>.
+            </div>
         </div>
     </div>
 </div>
