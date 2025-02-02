@@ -20,8 +20,8 @@ main:
   - name: # queens-py/queens
     url: https://github.com/queens-py/queens
     weight: 100
-    image: images/social/github-mark.svg
-    image_mobile: images/social/github.svg
+    image: images/icons/github-mark/github-mark.svg
+    image_mobile: images/icons/github-mark/github-mark-white.svg
 
 footer:
   - name: "Home"
