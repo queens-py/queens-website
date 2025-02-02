@@ -13,38 +13,16 @@ bodyClass: "page-home"
                      src="{{ page.intro_image | relative_url }}" />
                 {% endif %}
                 {{ content }}
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Links</title>
-                    <style>
-                        .iconlink {
-                            display: inline-block;
-                            text-align: center;
-                            font-size: 24px;
-                            margin: 20px;
-                            text-decoration: none;
-                            color: inherit;
-                        }
-                        .icon {
-                            width: 110px;
-                            height: 110px;
-                            padding: 10px;
-                        }
-                    </style>
-                </head>
-                <body>
-                    <div style="text-align: center;">
-                        <a href="https://queens-py.github.io/queens/" class="iconlink">
-                            <img src="images/icons/book.png" class="icon" alt="Documentation Icon"><br>
-                            Documentation
-                        </a>
-                        <a href="https://github.com/queens-py/queens" class="iconlink">
-                            <img src="images/icons/github.png" class="icon" alt="GitHub Icon"><br>
-                            Source code
-                        </a>
-                    </div>
-                </body>
+                <div style="text-align: center;">
+                    <a href="https://queens-py.github.io/queens/" class="iconlink">
+                        <img src="images/icons/book.png" class="icon" alt="Documentation Icon"><br>
+                        Documentation
+                    </a>
+                    <a href="https://github.com/queens-py/queens" class="iconlink">
+                        <img src="images/icons/github.png" class="icon" alt="GitHub Icon"><br>
+                        Source code
+                    </a>
+                </div>
                 {% if page.show_call_box %}
                 {% include mission.html show_button=true %}
                 {% endif %}
