@@ -6,7 +6,7 @@ $queens-blue: #5cbbfeff;
 $primary: darken($queens-blue, 10%);
 $primary-dark: darken($queens-blue, 20%);
 $secondary: #eeeeee;
-$black: #2f2f41;
+$black: #000000;
 $white: #ffffff;
 $white-offset: lighten($queens-blue, 10%);
 $steel: #5c5a5a;
@@ -22,9 +22,9 @@ $font-family-base: Helvetica, Arial, sans-serif, -apple-system;
 $font-family-heading: "Playfair Display", serif, -apple-system;
 
 // Footer
-$footer-background-color: $primary;
+$footer-background-color: lighten($black, 10%);
 $footer-text-color: $white;
-$sub-footer-background-color: darken($primary, 10%);
+$sub-footer-background-color:  $black;
 $sub-footer-text-color: $white;
 
 // Bootstrap
