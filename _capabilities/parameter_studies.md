@@ -3,7 +3,7 @@ title: "Parameter Studies"
 date: 2025-01-18T00:25:00+01:00
 featured: true
 weight: 2
-permalink: "/capabilities/bayesian_inverse_analysis/"
+permalink: "/capabilities/parameter_studies/"
 ---
 
 Parameter studies involve systematically varying input parameters of a model to analyze their effects on the system’s behavior or results.

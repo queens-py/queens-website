@@ -3,7 +3,7 @@ title: "Surrogate Modeling"
 date: 2025-01-18T00:36:00+01:00
 featured: true
 weight: 2
-permalink: "/capabilities/bayesian_inverse_analysis/"
+permalink: "/capabilities/surrogate_modeling/"
 ---
 
 Surrogate modeling involves creating simplified models, often based on data-driven or statistical techniques, to approximate the behavior of complex computational or physical systems.
