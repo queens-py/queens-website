@@ -2,8 +2,8 @@
 title: "Uncertainty Quantification"
 date: 2018-11-18T12:33:46+10:00
 featured: true
-permalink: "/capabilities/uncertainty_quantification/"
 weight: 2
+permalink: "/capabilities/uncertainty_quantification/"
 ---
 Evaluate and express the uncertainty in (computational) model predictions based on limited knowledge, data, and uncertain model inputs.
 

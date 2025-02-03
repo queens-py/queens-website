@@ -1,12 +1,12 @@
 permalink: /:categories/:year/:month/:day/:title
-title: "Queens"
+title: "QUEENS"
 
 logo:
-  mobile: "images/logo/logo-mobile.svg"
-  mobile_height: "32px"
-  mobile_width: "32px"
-  desktop: "images/logo/logo.svg"
-  desktop_height: "32px"
+  mobile: "images/queens-design/logo/queens_logo_day.svg"
+  mobile_height: "60px"
+  mobile_width: "120px"
+  desktop: "images/queens-design/logo/queens_logo_day.svg"
+  desktop_height: "60px"
   desktop_width: "120px"
 
 collections:
@@ -34,6 +34,8 @@ sass:
 
 plugins:
   - jekyll-environment-variables
+  - jekyll-commonmark-ghpages
+  - jemoji
 
 scholar:
   style: apa
@@ -47,7 +49,7 @@ scholar:
   source: ./_bibliography
 
 # Build settings
-markdown: kramdown
+markdown: CommonMarkGhPages
 exclude:
   - Gemfile
   - Gemfile.lock
