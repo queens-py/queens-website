@@ -4,10 +4,10 @@ title: "QUEENS"
 logo:
   mobile: "images/queens-design/logo/queens_logo_day.svg"
   mobile_height: "60px"
-  mobile_width: "120px"
+  mobile_width: "150px"
   desktop: "images/queens-design/logo/queens_logo_day.svg"
   desktop_height: "60px"
-  desktop_width: "120px"
+  desktop_width: "150px"
 
 collections:
   capabilities:
