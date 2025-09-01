@@ -2,13 +2,14 @@
 ---
 
 // Colors
-$queens-blue: #5cbbfeff;
+$queens-blue: #2c6572;
+$queens-light: #A3CDD6;
 $primary: darken($queens-blue, 10%);
 $primary-dark: darken($queens-blue, 20%);
 $secondary: #eeeeee;
 $black: #000000;
 $white: #ffffff;
-$white-offset: lighten($queens-blue, 10%);
+$white-offset: #A3CDD6;
 $steel: #5c5a5a;
 
 // Links
