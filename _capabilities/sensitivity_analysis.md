@@ -31,7 +31,7 @@ However, metamodelling ...
 Metamodelling introduces further uncertainty, which QUEENS also quantifies in this case.
 
 ![Sobol analysis with Gaussian process](/images/capabilities/Idea_SA.png)
-Reprinted from {% cite Wirthl2023 %}, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){:target="_blank"}.
+Reprinted from {% cite Wirthl2023 %}, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Features in QUEENS
 - Elementary effects (Morris method)
