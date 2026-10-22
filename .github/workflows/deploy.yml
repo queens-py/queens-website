@@ -1,0 +1,49 @@
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+# Never run two syncs to the web server at the same time
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Only deploy successful builds of main itself (not PRs targeting main)
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-24.04
+    environment:
+      name: lrz-webserver
+      url: https://www.queens-py.org
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          sparse-checkout: .github
+      - name: Download website from the triggering build
+        uses: actions/download-artifact@v4
+        with:
+          name: queens-website
+          path: ${{ github.workspace }}/website
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Deploy website to queens-py.org
+        uses: ./.github/actions/lftp
+        with:
+          server: ${{ vars.QUEENS_WEBSITE_SERVER }}
+          username: ${{ secrets.QUEENS_WEBSITE_USERNAME }}
+          password: ${{ secrets.QUEENS_WEBSITE_PASSWORD }}
+          base-path: ${{ secrets.QUEENS_WEBSITE_BASE_PATH }}
+          local-dir: ${{ github.workspace }}/website
+          # Keep the previews of pull requests
+          commands: mirror -R --delete --exclude ^_preview/ . .
