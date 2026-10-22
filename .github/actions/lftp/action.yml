@@ -1,0 +1,58 @@
+name: Run lftp commands on the web server
+description: Connects to the web server and runs lftp commands in the base directory of the website
+inputs:
+  server:
+    description: Host name of the web server
+    required: true
+  username:
+    description: User name on the web server
+    required: true
+  password:
+    description: Password on the web server
+    required: true
+  base-path:
+    description: Directory of the website on the web server
+    required: true
+  commands:
+    description: lftp commands (separated by semicolons) to run in the base directory
+    required: true
+  local-dir:
+    description: Local directory to run lftp in; if set, it must not be empty
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install lftp
+      shell: bash
+      run: |
+        # Check whether lftp is already installed; if not, install it
+        if ! command -v lftp > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y lftp
+        fi
+    - name: Run lftp commands
+      shell: bash
+      run: |
+        # Check whether the local directory is empty (if set) before running lftp commands, to
+        # avoid deleting everything on the server
+        if [ -n "$LOCAL_DIR" ]; then
+            cd "$LOCAL_DIR"
+            if [ -z "$(find . -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+                echo "Local directory '$LOCAL_DIR' is empty; aborting" >&2
+                exit 1
+            fi
+        fi
+        # Sync local directory to web server
+        lftp -u "$USERNAME" --env-password "$SERVER" -e "set cmd:fail-exit yes; set ftp:ssl-protect-data true; set ssl:ca-file $CA_FILE; set ftp:list-options -a; cd $BASE_PATH; $COMMANDS; exit"
+      env:
+        SERVER: ${{ inputs.server }}
+        USERNAME: ${{ inputs.username }}
+        LFTP_PASSWORD: ${{ inputs.password }}
+        BASE_PATH: ${{ inputs.base-path }}
+        COMMANDS: ${{ inputs.commands }}
+        LOCAL_DIR: ${{ inputs.local-dir }}
+        # ftp.lrz.de does not send its intermediate certificate, so we provide it to ensure that
+        # lftp can verify the server's certificate. This verification is important to avoid
+        # man-in-the-middle attacks.
+        CA_FILE: ${{ github.action_path }}/../../certificates/ftp-lrz-de-ca.pem

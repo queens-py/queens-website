@@ -1,0 +1,46 @@
+name: build
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      # Newer Ruby versions fail with Liquid 4.0.3 (see README)
+      image: ruby:2.7.5
+    env:
+      JEKYLL_ENV: production
+      # Pull requests are previewed under /_preview/<PR number> (see preview.yml)
+      WEBSITE_ROOT_PATH: ${{ github.event_name == 'pull_request' && format('/_preview/{0}', github.event.pull_request.number) || '' }}
+      WEBSITE_URL: https://www.queens-py.org
+      BUILD_DIR: ${{ github.workspace }}/website
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install dependencies
+        run: |
+          bundle config set --local path 'vendor/bundle'
+          bundle install
+      - name: Build QUEENS website
+        run: |
+          echo "baseurl: $WEBSITE_ROOT_PATH" > config.yml
+          echo "url: $WEBSITE_URL" >> config.yml
+          bundle exec jekyll build -d "$BUILD_DIR" --config _config.yml,config.yml
+          cp .htaccess "$BUILD_DIR"
+      - name: Upload website as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: queens-website
+          path: ${{ github.workspace }}/website/
+          retention-days: 7
+          include-hidden-files: true
