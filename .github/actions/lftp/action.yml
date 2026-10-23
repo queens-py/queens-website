@@ -44,7 +44,7 @@ runs:
             fi
         fi
         # Sync local directory to web server
-        lftp -u "$USERNAME" --env-password "$SERVER" -e "set cmd:fail-exit yes; set ftp:ssl-protect-data true; set ssl:ca-file $CA_FILE; set ftp:list-options -a; cd $BASE_PATH; $COMMANDS; exit"
+        lftp -u "$USERNAME" --env-password "$SERVER" -e "set cmd:fail-exit yes; set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:ca-file $CA_FILE; set ftp:list-options -a; cd $BASE_PATH; $COMMANDS; exit"
       env:
         SERVER: ${{ inputs.server }}
         USERNAME: ${{ inputs.username }}
