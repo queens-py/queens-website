@@ -30,7 +30,7 @@ Employing Gaussian processes as metamodels for the underlying full model allows 
 However, metamodelling ...
 Metamodelling introduces further uncertainty, which QUEENS also quantifies in this case.
 
-![Sobol analysis with Gaussian process](/images/capabilities/Idea_SA.png)
+![Sobol analysis with Gaussian process]({{ '/images/capabilities/Idea_SA.png' | relative_url }})
 Reprinted from {% cite Wirthl2023 %}, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Features in QUEENS
