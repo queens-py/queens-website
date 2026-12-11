@@ -1,0 +1,38 @@
+main:
+  - name: "Home"
+    url: "/"
+    weight: 1
+  - name: "Capabilities"
+    url: "/capabilities/"
+    weight: 2
+  - name: "Documentation"
+    url: "https://queens-py.github.io/queens/"
+    weight: 3
+  - name: "Community"
+    url: "/community/"
+    weight: 4
+  - name: "Publications"
+    url: "/publications/"
+    weight: 5
+  - name: "Contact"
+    url: "/contact/"
+    weight: 6
+  - name: # queens-py/queens
+    url: https://github.com/queens-py/queens
+    weight: 100
+    image: images/icons/github-mark/github-mark.svg
+    image_mobile: images/icons/github-mark/github-mark-white.svg
+
+footer:
+  - name: "Home"
+    url: "/"
+    weight: 1
+  - name: "Contact"
+    url: "/contact/"
+    weight: 2
+  - name: "Privacy"
+    url: "https://www.epc.ed.tum.de/lnm/datenschutz/"
+    weight: 3
+  - name: "Imprint"
+    url: "https://www.epc.ed.tum.de/lnm/impressum/"
+    weight: 4

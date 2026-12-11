@@ -1,0 +1,63 @@
+permalink: /:categories/:year/:month/:day/:title
+title: "QUEENS"
+
+logo:
+  mobile: "images/queens-design/logo/queens_logo_day.svg"
+  mobile_height: "60px"
+  mobile_width: "150px"
+  desktop: "images/queens-design/logo/queens_logo_day.svg"
+  desktop_height: "60px"
+  desktop_width: "150px"
+
+collections:
+  capabilities:
+    output: true
+  community:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "capabilities"
+    values:
+      layout: "capability"
+  - scope:
+      path: ""
+      type: "community"
+    values:
+      layout: "contributor"
+
+sass:
+  indentWidth: 4
+  style: compressed # possible values: nested expanded compact compressed
+  precision: 10
+
+plugins:
+  - jekyll-environment-variables
+  - jekyll-commonmark-ghpages
+  - jemoji
+
+scholar:
+  style: apa
+  locale: en
+  sort_by: year,month
+  order: descending,descending
+  group_by: type
+  group_order: ascending
+  type_order: [article, thesis]
+  type_names: { thesis: PhD Theses }
+  source: ./_bibliography
+
+# Build settings
+markdown: CommonMarkGhPages
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - LICENSE.md
+  - LICENSE
+  - README.md

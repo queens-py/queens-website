@@ -1,0 +1,14 @@
+<div class="call">
+    <div class="call-box-top">
+        {% if site.data.contact.institute %}
+        <div class="call-institute">
+            <a href="{{.site.data.contact.institutelink}}">
+                {{ site.data.contact.institute }}
+            </a>
+        </div>
+        {% endif %}
+        {% if site.data.contact.university %}
+        <div class="call-university"> {{ site.data.contact.university }} </div>
+        {% endif %}
+    </div>
+</div>

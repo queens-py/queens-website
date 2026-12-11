@@ -1,0 +1,20 @@
+[
+    {
+        "title": "Institute for Computational Mechanics",
+        "description": "Technical University of Munich",
+        "image": {
+            "url": "images/features/TUM_Logo_blau_rgb_s.svg",
+            "width": 60,
+            "height": 10
+        }
+    },
+    {
+        "title": "Institute for Mathematics and Computer-Based Simulation",
+        "description": "University of the Bundeswehr Munich",
+        "image": {
+            "url": "images/features/unibw.png",
+            "width": 80,
+            "height": 80
+        }
+    }
+]
