@@ -44,12 +44,23 @@ jobs:
           sparse-checkout: .github
       # A build can finish after its pull request was closed; then remove the preview instead.
       # If the pull request was reopened before a closed event is handled, do nothing.
+      # Builds of an older revision of the pull request (e.g. re-runs) are skipped, so they
+      # cannot overwrite the preview of the current revision.
       - name: Decide whether to deploy or remove the preview
         id: pr
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          state=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+          # A plain assignment, so that the step fails if gh fails
+          pr=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+              --json state,headRefOid --jq '"\(.state) \(.headRefOid)"')
+          read -r state pr_sha <<< "$pr"
           if [ "$GITHUB_EVENT_NAME" = workflow_run ] && [ "$state" = OPEN ]; then
-              echo "action=deploy" >> "$GITHUB_OUTPUT"
+              if [ "$pr_sha" = "$HEAD_SHA" ]; then
+                  echo "action=deploy" >> "$GITHUB_OUTPUT"
+              else
+                  echo "::notice::Skipping preview: build of $HEAD_SHA, but the pull request is at $pr_sha"
+              fi
           elif [ "$state" != OPEN ]; then
               echo "action=remove" >> "$GITHUB_OUTPUT"
           fi
