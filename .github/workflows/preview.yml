@@ -18,12 +18,16 @@ permissions:
   actions: read
   pull-requests: write
 
-env:
-  PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number || github.event.pull_request.number }}
-  GH_TOKEN: ${{ github.token }}
+# Runs for the same pull request are queued, so a removal can never overlap with an upload. Runs
+# wait in a queue instead of cancelling each other's pending runs; each run decides only once it
+# holds the group, so it acts on the current state of the pull request.
+concurrency:
+  group: preview-${{ github.event.workflow_run.pull_requests[0].number || github.event.pull_request.number }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
-  check:
+  preview:
     if: >-
       (github.event_name == 'workflow_run' &&
        github.event.workflow_run.event == 'pull_request' &&
@@ -33,9 +37,14 @@ jobs:
       (github.event_name == 'pull_request_target' &&
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
-    outputs:
-      action: ${{ steps.pr.outputs.action }}
+    environment: lrz-webserver
+    env:
+      PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number || github.event.pull_request.number }}
+      GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github
       # A build can finish after its pull request was closed; then remove the preview instead.
       # If the pull request was reopened before a closed event is handled, do nothing.
       # Builds of an older revision of the pull request (e.g. re-runs) are skipped, so they
@@ -58,23 +67,8 @@ jobs:
           elif [ "$state" != OPEN ]; then
               echo "action=remove" >> "$GITHUB_OUTPUT"
           fi
-
-  preview:
-    needs: check
-    if: needs.check.outputs.action != ''
-    # Runs for the same pull request are queued, so a removal can never overlap with an upload.
-    # Superseded builds are skipped by the check job, so they cannot replace a pending run here.
-    concurrency:
-      group: preview-${{ github.event.workflow_run.pull_requests[0].number || github.event.pull_request.number }}
-      cancel-in-progress: false
-    runs-on: ubuntu-24.04
-    environment: lrz-webserver
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          sparse-checkout: .github
       - name: Download website
-        if: needs.check.outputs.action == 'deploy'
+        if: steps.pr.outputs.action == 'deploy'
         uses: actions/download-artifact@v4
         with:
           name: queens-website
@@ -82,7 +76,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - name: Deploy preview to queens-py.org/_preview/${{ env.PR_NUMBER }}
-        if: needs.check.outputs.action == 'deploy'
+        if: steps.pr.outputs.action == 'deploy'
         uses: ./.github/actions/lftp
         with:
           server: ${{ vars.QUEENS_WEBSITE_SERVER }}
@@ -92,7 +86,7 @@ jobs:
           local-dir: ${{ github.workspace }}/website
           commands: mirror -R --delete . _preview/${{ env.PR_NUMBER }}
       - name: Link preview in the pull request
-        if: needs.check.outputs.action == 'deploy'
+        if: steps.pr.outputs.action == 'deploy'
         run: |
           url="https://www.queens-py.org/_preview/$PR_NUMBER/"
           echo "Preview available: $url" >> "$GITHUB_STEP_SUMMARY"
@@ -101,7 +95,7 @@ jobs:
               gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "Preview of this pull request: $url"
           fi
       - name: Remove preview from queens-py.org/_preview/${{ env.PR_NUMBER }}
-        if: needs.check.outputs.action == 'remove'
+        if: steps.pr.outputs.action == 'remove'
         uses: ./.github/actions/lftp
         with:
           server: ${{ vars.QUEENS_WEBSITE_SERVER }}

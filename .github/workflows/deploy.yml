@@ -10,6 +10,14 @@ permissions:
   contents: read
   actions: read
 
+# Never run two syncs to the web server at the same time. Runs wait in a queue instead of
+# cancelling each other's pending runs; each run checks whether its build is current only once it
+# holds the group, so a stale re-run cannot roll back production.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   # Re-running an older build must not overwrite a newer build on the web server
   check:
@@ -37,11 +45,6 @@ jobs:
   deploy:
     needs: check
     if: needs.check.outputs.current == 'true'
-    # Never run two syncs to the web server at the same time. Only current builds get here, so a
-    # stale re-run cannot replace the pending deployment of the current build.
-    concurrency:
-      group: deploy
-      cancel-in-progress: false
     runs-on: ubuntu-24.04
     environment:
       name: lrz-webserver
