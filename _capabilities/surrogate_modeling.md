@@ -11,7 +11,7 @@ These models, such as polynomial regressions, Gaussian processes, or neural netw
 
 ### Features in QUEENS
 - Polynomial Regression
-- Gaussian Processes Regression (Kriging)
+- Gaussian Process Regression (Kriging)
 - Neural Networks
 - Bayesian Neural Networks
 - Polynomial Chaos Expansions
