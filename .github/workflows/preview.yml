@@ -84,7 +84,7 @@ jobs:
           password: ${{ secrets.QUEENS_WEBSITE_PASSWORD }}
           base-path: ${{ secrets.QUEENS_WEBSITE_BASE_PATH }}
           local-dir: ${{ github.workspace }}/website
-          commands: mirror -R --delete . _preview/${{ env.PR_NUMBER }}
+          commands: mirror -R --verbose --delete . _preview/${{ env.PR_NUMBER }}
       - name: Link preview in the pull request
         if: steps.pr.outputs.action == 'deploy'
         run: |
