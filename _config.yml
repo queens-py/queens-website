@@ -49,6 +49,8 @@ scholar:
   source: ./_bibliography
 
 # Build settings
+# Fail the build on invalid front matter instead of silently publishing the page without it
+strict_front_matter: true
 markdown: CommonMarkGhPages
 exclude:
   - Gemfile
