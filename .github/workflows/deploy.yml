@@ -70,4 +70,4 @@ jobs:
           base-path: ${{ secrets.QUEENS_WEBSITE_BASE_PATH }}
           local-dir: ${{ github.workspace }}/website
           # Keep the previews of pull requests
-          commands: mirror -R --delete --exclude ^_preview/ . .
+          commands: mirror -R --verbose --delete --exclude ^_preview/ . .
